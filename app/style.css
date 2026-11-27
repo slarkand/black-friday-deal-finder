@@ -1,0 +1,234 @@
+/* DealVerdict — a Black Friday deal finder. System fonts only, no web fonts,
+   no images, nothing loaded over the network. */
+
+:root {
+  --ink: #17130e;
+  --muted: #6b6259;
+  --line: #e8e0d5;
+  --paper: #fffaf3;
+  --card: #ffffff;
+  --brand: #b3261e;
+  --brand-dark: #7f1a15;
+  --gold: #b7791f;
+  --green: #146c43;
+  --green-bg: #d9f2e3;
+  --blue: #0b5cab;
+  --blue-bg: #dbeafe;
+  --amber: #8a5a00;
+  --amber-bg: #fdf0d3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
+/* Header */
+header {
+  background: #17130e;
+  color: #fff;
+  padding: 18px 0 14px;
+  border-bottom: 4px solid var(--brand);
+}
+header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand span { color: #ffb020; }
+.tag {
+  margin: 0;
+  color: #d8cfc2;
+  font-size: 14px;
+}
+
+/* Hero */
+.hero { padding: 22px 0 6px; }
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.lede { margin: 0 0 10px; max-width: 760px; color: #3d362e; }
+.lede strong { color: var(--ink); }
+.stats { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+.stats strong { color: var(--ink); }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: end;
+  margin: 16px 0 6px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+}
+.controls label.search { flex: 1 1 220px; }
+.controls input[type="search"],
+.controls select {
+  padding: 9px 10px;
+  border: 1px solid #cfc6b8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 15px/1.3 system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.controls input[type="search"]:focus,
+.controls select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.controls label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 9px;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.count { margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
+.empty { padding: 28px 0; color: var(--muted); }
+
+/* Deal grid and cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  padding-bottom: 8px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.verdict {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+.v-true-low { background: var(--green-bg); color: var(--green); }
+.v-strong { background: var(--blue-bg); color: var(--blue); }
+.v-routine { background: var(--amber-bg); color: var(--amber); }
+.off {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--brand);
+}
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--brand); text-decoration: underline; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+.store { font-weight: 700; color: var(--ink); }
+.price { margin: 0; font-size: 24px; font-weight: 800; }
+.price s { font-size: 15px; font-weight: 400; color: var(--muted); }
+.price.big { font-size: 32px; }
+.save { margin: 0; font-weight: 700; color: var(--green); font-size: 14px; }
+.evidence { margin: 0; color: #3d362e; font-size: 14px; }
+.checked { margin: 0; color: var(--muted); font-size: 12px; }
+.actions { display: flex; gap: 8px; margin: auto 0 0; padding-top: 6px; }
+.btn {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn:hover { background: var(--brand-dark); color: #fff; }
+.btn.ghost { background: #f1e9dd; color: var(--ink); }
+.btn.ghost:hover { background: #e5dac8; color: var(--ink); }
+
+/* Deal detail */
+.detail { padding: 18px 0 8px; }
+.detail h1 { margin: 6px 0 4px; font-size: 28px; line-height: 1.25; }
+.detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 5px 18px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.detail dt { font-weight: 700; }
+.detail dd { margin: 0; }
+.verdict-box {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.verdict-box h2 { margin: 0 0 4px; font-size: 16px; }
+.verdict-box p { margin: 0; }
+.verdict-box.v-true-low { background: var(--green-bg); border-color: #9ed9b4; }
+.verdict-box.v-strong { background: var(--blue-bg); border-color: #a8c8ec; }
+.verdict-box.v-routine { background: var(--amber-bg); border-color: #ecd28f; }
+.note { color: var(--muted); font-size: 13px; }
+.compare { margin: 20px 0; }
+.compare h2 { font-size: 19px; margin: 0 0 8px; }
+.compare ul { margin: 0 0 8px; padding-left: 20px; }
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+footer p { margin: 0 0 8px; max-width: 760px; }
+
+/* Phone */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 24px; }
+  .brand { font-size: 25px; }
+  .controls { padding: 12px; }
+  .controls label { flex: 1 1 45%; }
+  .controls label.search { flex: 1 1 100%; }
+  .grid { grid-template-columns: 1fr; }
+  .detail dl { grid-template-columns: 1fr; gap: 0; }
+  .detail dd { margin-bottom: 8px; }
+}
